@@ -1,0 +1,333 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@layer base {
+  :root {
+    /* Blue Brand Color Palette */
+    --background: 210 25% 97%;
+    --foreground: 215 50% 15%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 215 50% 15%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 215 50% 15%;
+
+    /* Brand Blue - Primary */
+    --primary: 210 85% 45%;
+    --primary-foreground: 0 0% 100%;
+
+    /* Dark Blue Secondary */
+    --secondary: 215 60% 25%;
+    --secondary-foreground: 0 0% 100%;
+
+    /* Muted Blue */
+    --muted: 210 20% 92%;
+    --muted-foreground: 215 25% 45%;
+
+    /* Light Blue Accent */
+    --accent: 210 40% 94%;
+    --accent-foreground: 215 50% 15%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 210 25% 85%;
+    --input: 210 25% 85%;
+    --ring: 210 85% 45%;
+
+    --radius: 0.375rem;
+
+    /* Brand Colors */
+    --brand-light: 200 90% 50%;
+    --brand-dark: 215 55% 30%;
+    
+    /* Custom Industrial Tokens */
+    --steel: 215 40% 35%;
+    --steel-light: 210 50% 55%;
+    --steel-dark: 215 50% 15%;
+    --graphite: 215 45% 20%;
+    --industrial-blue: 210 80% 40%;
+    --metal-shine: 210 20% 85%;
+    --surface-elevated: 0 0% 100%;
+    --surface-sunken: 210 25% 96%;
+
+    /* Gradients */
+    --gradient-steel: linear-gradient(135deg, hsl(210 85% 45%) 0%, hsl(215 60% 25%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(210 25% 96%) 0%, hsl(0 0% 100%) 100%);
+    --gradient-section: linear-gradient(180deg, hsl(0 0% 100%) 0%, hsl(210 25% 96%) 100%);
+
+    /* Shadows */
+    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
+    --shadow-steel: 0 4px 20px -2px hsl(210 85% 45% / 0.2);
+
+    --sidebar-background: 0 0% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 240 5.9% 10%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 240 4.8% 95.9%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 91%;
+    --sidebar-ring: 210 85% 50%;
+  }
+
+  .dark {
+    --background: 215 45% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 215 40% 12%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 215 40% 12%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 80% 55%;
+    --primary-foreground: 215 50% 10%;
+
+    --secondary: 215 40% 30%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 215 35% 18%;
+    --muted-foreground: 210 25% 65%;
+
+    --accent: 215 35% 18%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 63% 31%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 215 35% 20%;
+    --input: 215 35% 20%;
+    --ring: 210 80% 55%;
+
+    --brand-light: 200 85% 55%;
+    --brand-dark: 210 60% 70%;
+    
+    --steel: 210 30% 55%;
+    --steel-light: 210 35% 72%;
+    --steel-dark: 210 40% 98%;
+    --graphite: 215 40% 15%;
+    --industrial-blue: 210 70% 50%;
+    --metal-shine: 210 20% 40%;
+    --surface-elevated: 215 40% 12%;
+    --surface-sunken: 215 45% 6%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    background-image: 
+      /* Subtle industrial pipe pattern - very light circles */
+      radial-gradient(circle at 10% 20%, hsl(210 85% 45% / 0.02) 0%, transparent 30%),
+      radial-gradient(circle at 90% 80%, hsl(215 60% 25% / 0.02) 0%, transparent 30%),
+      radial-gradient(circle at 50% 50%, hsl(210 85% 45% / 0.015) 0%, transparent 40%),
+      /* Concentric pipe cross-section hints */
+      radial-gradient(circle at 15% 85%, transparent 8%, hsl(210 40% 50% / 0.015) 8%, hsl(210 40% 50% / 0.015) 10%, transparent 10%),
+      radial-gradient(circle at 85% 15%, transparent 6%, hsl(210 40% 50% / 0.02) 6%, hsl(210 40% 50% / 0.02) 8%, transparent 8%),
+      radial-gradient(circle at 70% 60%, transparent 4%, hsl(210 40% 50% / 0.01) 4%, hsl(210 40% 50% / 0.01) 5%, transparent 5%),
+      /* Base gradient */
+      linear-gradient(180deg, hsl(var(--background)) 0%, hsl(210 25% 96%) 100%);
+    background-attachment: fixed;
+    min-height: 100vh;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-semibold tracking-tight text-steel-dark;
+  }
+
+  /* Technical/Mono text */
+  .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer components {
+  /* Industrial Button Styles */
+  .btn-industrial {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium 
+           bg-primary text-primary-foreground rounded-md
+           transition-all duration-200 ease-out
+           hover:shadow-steel hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-industrial-outline {
+    @apply inline-flex items-center justify-center gap-2 px-6 py-3 font-medium
+           border-2 border-primary text-primary rounded-md
+           transition-all duration-200 ease-out
+           hover:bg-primary hover:text-primary-foreground;
+  }
+
+  /* Steel Card */
+  .card-steel {
+    @apply bg-card border border-border rounded-lg p-6
+           shadow-sm transition-shadow duration-200
+           hover:shadow-md;
+  }
+
+  /* Section containers */
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+
+  .container-narrow {
+    @apply max-w-5xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+
+  /* Technical table styles */
+  .table-industrial {
+    @apply w-full text-sm;
+  }
+
+  .table-industrial th {
+    @apply bg-muted text-left px-4 py-3 font-semibold text-steel-dark border-b border-border;
+  }
+
+  .table-industrial td {
+    @apply px-4 py-3 border-b border-border;
+  }
+
+  .table-industrial tr:hover td {
+    @apply bg-accent/50;
+  }
+
+  /* Stat card */
+  .stat-card {
+    @apply text-center p-6;
+  }
+
+  .stat-value {
+    @apply text-4xl md:text-5xl font-bold text-primary mb-2;
+  }
+
+  .stat-label {
+    @apply text-sm text-muted-foreground uppercase tracking-wider;
+  }
+
+  /* Hero gradient overlay */
+  .hero-overlay {
+    background: linear-gradient(
+      135deg,
+      hsl(215 25% 27% / 0.95) 0%,
+      hsl(220 13% 18% / 0.9) 100%
+    );
+  }
+
+  /* Industrial line decoration */
+  .line-accent {
+    @apply w-12 h-1 bg-primary rounded-full;
+  }
+
+  /* Certificate badge */
+  .badge-cert {
+    @apply inline-flex items-center gap-2 px-4 py-2 
+           bg-accent text-accent-foreground rounded-md
+           text-sm font-medium;
+  }
+}
+
+@layer utilities {
+  .text-steel {
+    color: hsl(var(--steel));
+  }
+
+  .text-steel-light {
+    color: hsl(var(--steel-light));
+  }
+
+  .text-steel-dark {
+    color: hsl(var(--steel-dark));
+  }
+
+  .bg-steel {
+    background-color: hsl(var(--steel));
+  }
+
+  .bg-graphite {
+    background-color: hsl(var(--graphite));
+  }
+
+  .bg-surface-elevated {
+    background-color: hsl(var(--surface-elevated));
+  }
+
+  .bg-surface-sunken {
+    background-color: hsl(var(--surface-sunken));
+  }
+
+  .gradient-steel {
+    background: var(--gradient-steel);
+  }
+
+  .gradient-hero {
+    background: var(--gradient-hero);
+  }
+
+  .text-brand-light {
+    color: hsl(var(--brand-light));
+  }
+
+  .text-brand-dark {
+    color: hsl(var(--brand-dark));
+  }
+
+  .shadow-steel {
+    box-shadow: var(--shadow-steel);
+  }
+
+  /* Animation utilities */
+  .animate-fade-up {
+    animation: fadeUp 0.5s ease-out forwards;
+  }
+
+  .animate-fade-in {
+    animation: fadeIn 0.4s ease-out forwards;
+  }
+
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  @keyframes fadeIn {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes slideInRight {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
